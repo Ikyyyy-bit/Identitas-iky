@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muh Rizky Darwis | IDENTITAS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg:#030711;
+    --blue:#287cff;
+    --cyan:#55baff;
+    --white:#f4f7ff;
+    --muted:#91a0b8;
+    --line:rgba(143,177,232,.18);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--white);
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    background:
+    radial-gradient(ellipse at 78% 47%,rgba(16,82,176,.25),transparent 37%),
+    radial-gradient(ellipse at 5% 35%,rgba(20,69,151,.22),transparent 32%),
+    linear-gradient(120deg,#02050d,#050b1a,#02050b);
+}
+
+#stars{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:-1;
+    pointer-events:none;
+}
+
+/* LOADING SCREEN */
+
+.loader{
+    position:fixed;
+    inset:0;
+    background:radial-gradient(ellipse at center,#0b1b35 0%,#030711 65%,#01040a 100%);
+    z-index:1000;
+    display:grid;
+    place-items:center;
+    overflow:hidden;
+    transition:opacity .8s ease,visibility .8s ease;
+}
+
+.loader.hide{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+}
+
+.loader::before,.loader::after{
+    content:"";
+    position:absolute;
+    width:450px;
+    height:450px;
+    border-radius:50%;
+    border:1px solid rgba(53,137,255,.08);
+    animation:loaderPulse 4s ease-in-out infinite;
+}
+
+.loader::after{
+    width:650px;
+    height:650px;
+    animation-delay:1s;
+}
+
+@keyframes loaderPulse{
+    0%,100%{transform:scale(.8);opacity:.2}
+    50%{transform:scale(1.15);opacity:.8}
+}
+
+.load-inner{
+    position:relative;
+    z-index:2;
+    width:280px;
+    text-align:center;
+}
+
+.load-logo{
+    width:85px;
+    height:85px;
+    margin:0 auto 28px;
+    position:relative;
+    display:grid;
+    place-items:center;
+}
+
+.load-logo .logo-core{
+    width:48px;
+    height:48px;
+    display:grid;
+    place-items:center;
+    border-radius:15px;
+    background:linear-gradient(135deg,#1765db,#55baff);
+    box-shadow:0 0 20px #287cff99,0 0 50px #287cff44;
+    font:800 22px 'Space Grotesk';
+    color:white;
+    animation:logoFloat 2s ease-in-out infinite;
+}
+
+.load-ring{
+    position:absolute;
+    inset:0;
+    border:2px solid transparent;
+    border-top-color:#55baff;
+    border-right-color:#287cff;
+    border-radius:50%;
+    animation:spinLoader 1.5s linear infinite;
+}
+
+.load-ring.two{
+    inset:8px;
+    border-top-color:transparent;
+    border-bottom-color:#8bcaff;
+    animation:spinLoader 2s linear infinite reverse;
+}
+
+@keyframes spinLoader{to{transform:rotate(360deg)}}
+@keyframes logoFloat{
+    0%,100%{transform:translateY(0) scale(1)}
+    50%{transform:translateY(-5px) scale(1.08)}
+}
+
+.load-caption{
+    font-size:9px;
+    letter-spacing:4px;
+    color:#8dbbff;
+    margin-bottom:12px;
+    animation:captionGlow 2s ease-in-out infinite;
+}
+
+@keyframes captionGlow{
+    0%,100%{opacity:.5}
+    50%{opacity:1}
+}
+
+.load-title{
+    font:700 25px 'Space Grotesk';
+    letter-spacing:-1px;
+    color:#f4f7ff;
+    margin-bottom:7px;
+}
+
+.load-title span{color:#398cff}
+
+.load-description{
+    color:#7189aa;
+    font-size:9px;
+    letter-spacing:1px;
+    margin-bottom:28px;
+}
+
+.load-number{
+    font:800 48px 'Space Grotesk';
+    color:#f4f7ff;
+    text-shadow:0 0 25px rgba(40,124,255,.35);
+}
+
+.load-number span{color:#398cff;font-size:19px}
+
+.load-line{
+    height:4px;
+    width:100%;
+    background:#172a46;
+    border-radius:20px;
+    margin:15px 0 12px;
+    overflow:hidden;
+}
+
+.load-line i{
+    display:block;
+    width:0;
+    height:100%;
+    border-radius:20px;
+    background:linear-gradient(90deg,#1765db,#55baff,#b5e2ff);
+    box-shadow:0 0 15px #398cff,0 0 25px #287cff;
+    transition:width .15s linear;
+    position:relative;
+}
+
+.load-line i::after{
+    content:"";
+    position:absolute;
+    right:0;
+    top:0;
+    width:35px;
+    height:100%;
+    background:white;
+    filter:blur(8px);
+    opacity:.8;
+}
+
+.load-status{
+    display:flex;
+    justify-content:space-between;
+    color:#7189aa;
+    font-size:8px;
+    letter-spacing:1px;
+}
+
+.load-status span:last-child{color:#55baff}
+
+.loader-particle{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:#65b7ff;
+    border-radius:50%;
+    box-shadow:0 0 12px #398cff;
+    animation:particleFloat 4s ease-in-out infinite;
+}
+
+.loader-particle:nth-child(1){top:20%;left:20%}
+.loader-particle:nth-child(2){top:30%;right:18%;animation-delay:1s}
+.loader-particle:nth-child(3){bottom:22%;left:25%;animation-delay:2s}
+.loader-particle:nth-child(4){bottom:18%;right:22%;animation-delay:1.5s}
+
+@keyframes particleFloat{
+    0%,100%{transform:translateY(0);opacity:.3}
+    50%{transform:translateY(-25px);opacity:1}
+}
+
+/* NAVIGATION */
+
+nav{
+    position:fixed;
+    z-index:50;
+    top:22px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    align-items:center;
+    gap:4px;
+    padding:6px;
+    border:1px solid rgba(190,211,255,.25);
+    border-radius:30px;
+    background:rgba(9,15,27,.8);
+    backdrop-filter:blur(18px);
+}
+
+nav a{
+    font-size:11px;
+    color:#c7d0e0;
+    padding:10px 14px;
+    border-radius:20px;
+    transition:background .35s ease,color .35s ease;
+    text-decoration:none;
+}
+
+nav a:hover,nav a.active{
+    background:#26364d;
+    color:white;
+}
+
+main{width:min(1120px,90%);margin:auto}
+
+section{
+    position:relative;
+    scroll-margin-top:90px;
+    padding:115px 0 75px;
+}
+
+/* HOME */
+
+.hero{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    align-items:center;
+    gap:30px;
+    padding-top:110px;
+}
+
+.eyebrow{
+    font-size:10px;
+    letter-spacing:3px;
+    color:#6eaaff;
+    margin-bottom:18px;
+}
+
+.hero h1{
+    font-family:'Space Grotesk';
+    font-size:clamp(42px,5.4vw,69px);
+    line-height:.99;
+    letter-spacing:-3px;
+}
+
+.hero h1 span{display:block;color:#398cff}
+
+.hero-sub{
+    color:#9cb0cf;
+    font-size:13px;
+    margin:18px 0;
+}
+
+.hero-copy{
+    max-width:470px;
+    color:#a3afc2;
+    font-size:11px;
+    line-height:2;
+}
+
+.actions{
+    display:flex;
+    gap:10px;
+    margin-top:25px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    display:inline-block;
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:12px 16px;
+    font-size:10px;
+    color:white;
+    background:rgba(16,29,51,.7);
+    cursor:pointer;
+    text-decoration:none;
+    transition:transform .35s ease,background .35s ease,box-shadow .35s ease;
+}
+
+.btn.primary{
+    background:linear-gradient(110deg,#1765db,#318dff);
+    border-color:#398bff;
+    box-shadow:0 6px 22px #1269e755;
+}
+
+.btn:hover{transform:translateY(-3px)}
+
+.social-mini{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:25px;
+    color:#6d8db8;
+    font-size:9px;
+}
+
+.social-mini a{
+    width:27px;
+    height:27px;
+    border:1px solid #263955;
+    border-radius:7px;
+    display:grid;
+    place-items:center;
+    color:#c5d8f8;
+    text-decoration:none;
+    transition:transform .35s ease,background .35s ease;
+}
+
+.social-mini a:hover{transform:translateY(-3px);background:#17345c}
+
+/* 3D ID CARD - TALI TERHUBUNG LANGSUNG */
+
+.id-stage{
+    height:470px;
+    display:grid;
+    place-items:center;
+    perspective:1200px;
+    position:relative;
+    overflow:visible;
+}
+
+.id-stage::before{
+    content:"";
+    position:absolute;
+    width:350px;
+    height:350px;
+    border-radius:50%;
+    background:#1265d51c;
+    filter:blur(65px);
+}
+
+/*
+   TALI SEKARANG MENJADI BAGIAN DARI ID CARD.
+   Dengan posisi absolute terhadap kartu, sambungan
+   tidak akan terpisah ketika kartu bergerak.
+*/
+
+.id-card{
+    position:relative;
+    width:240px;
+    height:355px;
+    padding:12px;
+    background:linear-gradient(145deg,#e4e9ef,#8f9db1,#e8edf4);
+    border:5px solid #aab6c6;
+    border-radius:12px;
+    color:#101827;
+    box-shadow:0 25px 60px rgba(0,0,0,.45),0 0 20px rgba(40,124,255,.08);
+    transform-origin:50% -120px;
+    transform-style:preserve-3d;
+    will-change:transform;
+    transition:box-shadow .5s ease,filter .5s ease;
+    isolation:isolate;
+}
+
+/* TALI UTAMA */
+
+.lanyard{
+    position:absolute;
+    width:7px;
+    height:130px;
+    left:50%;
+    bottom:calc(100% - 2px);
+    transform:translateX(-50%);
+    transform-origin:bottom center;
+    border-radius:7px 7px 2px 2px;
+    background:
+        linear-gradient(
+            90deg,
+            #101724 0%,
+            #52647d 18%,
+            #dce5f1 42%,
+            #8799b1 58%,
+            #394a62 82%,
+            #101724 100%
+        );
+    box-shadow:
+        1px 0 3px rgba(0,0,0,.5),
+        0 0 2px rgba(180,210,255,.3);
+    z-index:-1;
+    pointer-events:none;
+}
+
+/* GARIS DETAIL PADA TALI */
+
+.lanyard::before{
+    content:"";
+    position:absolute;
+    left:2px;
+    top:0;
+    bottom:0;
+    width:1px;
+    background:rgba(255,255,255,.45);
+    border-radius:5px;
+}
+
+.lanyard::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    bottom:-2px;
+    transform:translateX(-50%);
+    width:13px;
+    height:9px;
+    border-radius:3px;
+    background:linear-gradient(180deg,#e2e8f0,#65758b,#26364b);
+    border:1px solid #66768c;
+    box-shadow:0 2px 3px rgba(0,0,0,.3);
+}
+
+/* PENGAIT LOGAM DI ATAS KARTU */
+
+.id-card::before{
+    content:"";
+    position:absolute;
+    width:28px;
+    height:10px;
+    top:-7px;
+    left:50%;
+    transform:translateX(-50%);
+    background:linear-gradient(
+        90deg,
+        #526178,
+        #e0e6ed,
+        #8797ab,
+        #e0e6ed,
+        #526178
+    );
+    border:1px solid #65758c;
+    border-radius:5px 5px 3px 3px;
+    z-index:5;
+    box-shadow:0 2px 4px rgba(0,0,0,.35);
+}
+
+/* TITIK SAMBUNG TALI DAN KARTU */
+
+.lanyard-joint{
+    position:absolute;
+    top:-5px;
+    left:50%;
+    transform:translateX(-50%);
+    width:13px;
+    height:13px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#f7fbff,#8798ad 45%,#26364b 80%);
+    border:1px solid #53647b;
+    box-shadow:0 2px 4px rgba(0,0,0,.35);
+    z-index:6;
+    pointer-events:none;
+}
+
+.id-card:hover{
+    box-shadow:0 30px 65px rgba(0,0,0,.55),0 0 30px rgba(40,124,255,.25);
+    filter:brightness(1.04);
+    cursor:pointer;
+}
+
+.id-top{
+    font:800 22px 'Space Grotesk';
+    text-align:center;
+    border-bottom:2px solid #1b293c;
+    padding:5px 0 8px;
+}
+
+.id-role{
+    text-align:center;
+    font-size:8px;
+    letter-spacing:2px;
+    margin:8px;
+    font-weight:bold;
+}
+
+.id-photo{
+    height:190px;
+    border:3px solid #1b293c;
+    background:linear-gradient(145deg,#172d4b,#07101f);
+    overflow:hidden;
+}
+
+.id-photo img{width:100%;height:100%;object-fit:cover}
+
+.id-name{
+    font:800 15px 'Space Grotesk';
+    text-align:center;
+    margin-top:10px;
+}
+
+.id-detail{text-align:center;font-size:8px;margin-top:5px}
+
+.id-bottom{
+    display:flex;
+    justify-content:space-between;
+    border-top:1px solid #65748a;
+    margin-top:10px;
+    padding-top:8px;
+    font-size:8px;
+}
+
+/* ABOUT */
+
+.section-title{
+    text-align:center;
+    font-family:'Space Grotesk';
+    font-size:45px;
+    letter-spacing:-2px;
+    margin-bottom:45px;
+}
+
+.section-title span{color:#398cff}
+
+.about-grid{
+    display:grid;
+    grid-template-columns:.85fr 1.15fr;
+    gap:40px;
+    align-items:center;
+}
+
+.about-photo{
+    height:390px;
+    border:1px solid var(--line);
+    border-radius:18px;
+    background:linear-gradient(145deg,#0c2345,#07101e);
+    overflow:hidden;
+    transition:transform .55s ease,box-shadow .55s ease,border-color .55s ease;
+}
+
+.about-photo:hover{
+    transform:translateY(-6px) scale(1.015);
+    border-color:#438fff;
+    box-shadow:0 18px 35px rgba(40,124,255,.17);
+}
+
+.about-photo img{width:100%;height:100%;object-fit:cover}
+
+.about-text h3{font-size:30px;margin-bottom:18px}
+.about-text h3 span{color:#438fff}
+
+.about-text p{
+    font-size:11px;
+    line-height:2;
+    color:#a5b2c6;
+    margin-bottom:15px;
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:24px;
+}
+
+.info{
+    border:1px solid var(--line);
+    background:#0b1527aa;
+    border-radius:9px;
+    padding:14px;
+    transition:transform .45s ease,border-color .4s ease,background .4s ease;
+}
+
+.info:hover{
+    transform:translateY(-4px);
+    border-color:#438fff;
+    background:#102544;
+}
+
+.info small{display:block;color:#7188aa;font-size:8px;margin-bottom:6px}
+.info b{font-size:10px}
+
+/* PANEL */
+
+.panel{
+    background:linear-gradient(145deg,rgba(15,28,51,.9),rgba(7,14,27,.9));
+    border:1px solid var(--line);
+    border-radius:13px;
+    padding:20px;
+    box-shadow:0 14px 40px #0003;
+    transition:transform .55s ease,box-shadow .55s ease,border-color .55s ease;
+}
+
+.panel:hover{
+    transform:translateY(-5px);
+    border-color:#438fff;
+    box-shadow:0 16px 35px rgba(26,115,230,.17);
+}
+
+.cards-2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin-top:40px;
+}
+
+.panel h3{font-size:14px;margin-bottom:15px}
+
+.timeline-item{
+    display:flex;
+    gap:12px;
+    padding:13px 0;
+    border-top:1px solid #ffffff0c;
+}
+
+.timeline-icon{
+    width:35px;
+    height:35px;
+    flex:0 0 35px;
+    border-radius:9px;
+    background:#1b3760;
+    display:grid;
+    place-items:center;
+}
+
+.timeline-item b{font-size:10px;display:block;margin:4px 0}
+.timeline-item small{font-size:8px;color:#8b9bb3}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:13px;
+    margin-top:16px;
+}
+
+.stat{text-align:center;padding:20px}
+.stat strong{display:block;font-size:30px}
+.stat span{font-size:8px;color:#8294b0}
+
+/* MUSIC PLAYER */
+
+.music-section{padding-top:100px}
+
+.music-heading{text-align:center;margin-bottom:35px}
+
+.music-heading h2{
+    font:700 38px 'Space Grotesk';
+    letter-spacing:-1.5px;
+}
+
+.music-heading h2 span{color:#398cff}
+
+.music-heading p{color:#8fa2c0;font-size:11px;margin-top:10px}
+
+.music-layout{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.music-player{
+    width:100%;
+    max-width:650px;
+    min-height:220px;
+    padding:22px;
+    display:grid;
+    grid-template-columns:145px 1fr;
+    gap:22px;
+    align-items:center;
+    border:1px solid rgba(100,157,237,.25);
+    border-radius:17px;
+    background:linear-gradient(135deg,rgba(18,38,68,.95),rgba(5,13,27,.96));
+    box-shadow:0 22px 60px rgba(0,0,0,.3);
+    transition:border-color .4s ease,box-shadow .4s ease;
+}
+
+.music-player:hover{
+    border-color:#438fff;
+    box-shadow:0 22px 60px rgba(25,105,220,.13);
+}
+
+.album-cover{
+    width:145px;
+    aspect-ratio:1;
+    border-radius:12px;
+    overflow:hidden;
+    position:relative;
+    display:grid;
+    place-items:center;
+    background:radial-gradient(circle at 70% 20%,#8db9d5,transparent 25%),linear-gradient(145deg,#b6d0d8,#477e9e 45%,#142a48);
+    box-shadow:0 12px 30px #0005;
+}
+
+.album-cover::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(0deg,rgba(0,0,0,.5),transparent 65%),radial-gradient(ellipse at bottom,#d6e5e8aa,transparent 45%);
+}
+
+.album-cover span{
+    z-index:1;
+    font:italic 700 38px 'Space Grotesk';
+    color:white;
+    text-shadow:0 4px 15px #0008;
+}
+
+.album-cover.playing{animation:albumPulse 3s ease-in-out infinite}
+
+@keyframes albumPulse{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.025)}
+}
+
+.music-info{min-width:0}
+
+.music-label{
+    font-size:8px;
+    letter-spacing:3px;
+    color:#6eaaff;
+    margin-bottom:9px;
+}
+
+.music-info h3{
+    font:700 25px 'Space Grotesk';
+    margin-bottom:5px;
+}
+
+.music-info .artist{color:#a3b5d0;font-size:11px}
+
+.music-controls{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    margin-top:23px;
+}
+
+.play-button{
+    width:43px;
+    height:43px;
+    flex-shrink:0;
+    border:none;
+    border-radius:50%;
+    color:white;
+    background:linear-gradient(135deg,#287cff,#55baff);
+    font-size:16px;
+    cursor:pointer;
+    box-shadow:0 5px 20px #287cff55;
+    transition:transform .25s ease;
+}
+
+.play-button:hover{transform:scale(1.1)}
+
+.music-progress{flex:1;min-width:0}
+
+.progress-track{
+    width:100%;
+    height:5px;
+    background:#263954;
+    border-radius:10px;
+    overflow:hidden;
+    cursor:pointer;
+}
+
+.progress-fill{
+    width:0%;
+    height:100%;
+    background:linear-gradient(90deg,#287cff,#70c5ff);
+    border-radius:10px;
+}
+
+.music-time{
+    display:flex;
+    justify-content:space-between;
+    color:#8295b2;
+    font-size:8px;
+    margin-top:7px;
+}
+
+.music-hint{
+    color:#7189aa;
+    font-size:9px;
+    margin-top:12px;
+}
+
+/* NATURE GALLERY */
+
+.nature-section{
+    padding:85px 0 105px;
+    overflow:hidden;
+}
+
+.nature-heading{text-align:center;margin-bottom:35px}
+.nature-heading .eyebrow{margin-bottom:12px}
+
+.nature-heading h2{
+    font:700 39px 'Space Grotesk';
+    letter-spacing:-1.5px;
+}
+
+.nature-heading h2 span{color:#398cff}
+
+.nature-heading p{color:#91a4c1;font-size:11px;margin-top:10px}
+
+.gallery-perspective{
+    width:100%;
+    perspective:1200px;
+    padding:35px 0 55px;
+}
+
+.nature-gallery{
+    display:flex;
+    justify-content:flex-start;
+    align-items:center;
+    gap:19px;
+    padding:15px 25px 30px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    transform-style:preserve-3d;
+    scrollbar-width:thin;
+    scrollbar-color:#315b91 transparent;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    touch-action:pan-x;
+    cursor:grab;
+}
+
+.nature-gallery:active{cursor:grabbing}
+
+.nature-card{
+    position:relative;
+    flex:0 0 245px;
+    height:165px;
+    border-radius:13px;
+    overflow:hidden;
+    background:#10233d;
+    border:1px solid rgba(146,190,255,.3);
+    box-shadow:0 15px 25px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.04);
+    transform-style:preserve-3d;
+    transform:rotateY(-12deg) translateZ(0);
+    transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s ease,border-color .4s ease;
+    cursor:pointer;
+    scroll-snap-align:start;
+}
+
+.nature-card:nth-child(even){transform:rotateY(12deg) translateZ(-12px)}
+
+.nature-card:hover{
+    transform:rotateY(0deg) rotateX(0deg) translateY(-13px) translateZ(45px) scale(1.07);
+    border-color:#70b8ff;
+    box-shadow:0 28px 45px rgba(0,0,0,.5),0 0 25px rgba(40,124,255,.2);
+    z-index:5;
+}
+
+.nature-card img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .8s ease,filter .6s ease;
+}
+
+.nature-card:hover img{transform:scale(1.1);filter:brightness(1.08)}
+
+.nature-card::after{
+    content:"";
+    position:absolute;
+    inset:45% 0 0;
+    background:linear-gradient(transparent,rgba(0,0,0,.65));
+    pointer-events:none;
+}
+
+.nature-card .photo-caption{
+    position:absolute;
+    bottom:13px;
+    left:15px;
+    z-index:2;
+    color:white;
+    font:600 12px 'Space Grotesk';
+    letter-spacing:.3px;
+    text-shadow:0 2px 8px #000;
+}
+
+.gallery-note{
+    text-align:center;
+    font-size:9px;
+    color:#7189aa;
+    letter-spacing:1px;
+    margin-top:8px;
+}
+
+/* SOCIAL MEDIA */
+
+.contact-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    max-width:600px;
+    margin:auto;
+}
+
+.social-card{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:16px;
+    margin-top:12px;
+    border:1px solid var(--line);
+    border-radius:9px;
+    background:#0b1729;
+    text-decoration:none;
+    transition:transform .45s ease,background .4s ease,border-color .4s ease,box-shadow .4s ease;
+}
+
+.social-card:hover{
+    transform:translateX(5px);
+    background:#122746;
+    border-color:#438fff;
+    box-shadow:0 7px 20px rgba(40,124,255,.13);
+}
+
+.social-card i{
+    width:38px;
+    height:38px;
+    border-radius:8px;
+    background:#17345c;
+    display:grid;
+    place-items:center;
+    font-style:normal;
+    font-size:17px;
+}
+
+.social-card b{font-size:11px;display:block}
+.social-card small{font-size:9px;color:#8295b2}
+
+footer{
+    text-align:center;
+    padding:30px;
+    border-top:1px solid #ffffff0d;
+    color:#70829e;
+    font-size:9px;
+}
+
+footer span{color:#438fff}
+
+/* SCROLL REVEAL */
+
+.reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+
+@media(max-width:760px){
+    nav{top:12px;max-width:95%}
+    nav a{padding:9px;font-size:9px}
+    section{padding:90px 0 55px}
+    .hero{grid-template-columns:1fr;padding-top:125px}
+    .hero h1{font-size:52px}
+    .id-stage{height:410px}
+    .id-card{width:210px;height:320px}
+    .id-photo{height:165px}
+    .about-grid{grid-template-columns:1fr}
+    .about-photo{height:330px}
+    .cards-2{grid-template-columns:1fr}
+    .nature-gallery{justify-content:flex-start;gap:14px}
+    .nature-card{flex-basis:220px;height:150px}
+
+    .music-player{
+        grid-template-columns:105px 1fr;
+        gap:15px;
+        padding:16px;
+        min-height:unset;
+    }
+
+    .album-cover{width:105px}
+    .load-inner{width:250px}
+}
+
+@media(max-width:430px){
+    nav a{padding:8px 12px;font-size:9px}
+    .hero h1{font-size:45px}
+    .stats{gap:7px}
+    .music-info h3{font-size:21px}
+    .nature-heading h2{font-size:31px}
+    .load-title{font-size:23px}
+}
+
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        scroll-behavior:auto!important;
+        transition-duration:.01ms!important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<!-- LOADING SCREEN -->
+
+<div class="loader" id="loader">
+    <div class="loader-particle"></div>
+    <div class="loader-particle"></div>
+    <div class="loader-particle"></div>
+    <div class="loader-particle"></div>
+
+    <div class="load-inner">
+        <div class="load-logo">
+            <div class="load-ring"></div>
+            <div class="load-ring two"></div>
+            <div class="logo-core">R</div>
+        </div>
+
+        <div class="load-caption">MY IDENDITY</div>
+
+        <div class="load-title">
+            MUH <span>RIZKY</span> DARWIS.
+        </div>
+
+        <div class="load-description" id="loadDescription">
+            Preparing your experience...
+        </div>
+
+        <div class="load-number">
+            <b id="loadNum">0</b><span>%</span>
+        </div>
+
+        <div class="load-line">
+            <i id="loadBar"></i>
+        </div>
+
+        <div class="load-status">
+            <span id="loadStatus">INITIALIZING</span>
+            <span>PLEASE WAIT</span>
+        </div>
+    </div>
+</div>
+
+<nav>
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#music">Music</a>
+    <a href="#nature">Gallery</a>
+    <a href="#contact">Social Media</a>
+</nav>
+
+<main id="mainContent">
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+<div>
+    <div class="eyebrow">✦ PERSONAL IDENTITAS</div>
+
+    <h1><span>Welcome to</span>My IDENTITY</h1>
+
+    <div class="hero-sub">
+        Mahasiswa / UNIVERSITAS SULAWESI BARAT
+    </div>
+
+    <p class="hero-copy">
+        Halo! Saya Muh Rizky Darwis, seorang mahasiswa unsulbar
+        yang memiliki ketertarikan pada dunia teknologi
+        dan pengembangan website. Saya senang mempelajari
+        hal baru, membangun pengalaman digital, serta
+        mengubah ide menjadi karya yang bermanfaat.
+    </p>
+
+    <div class="actions">
+        <a href="#contact" class="btn primary">Social Media →</a>
+        <a href="#about" class="btn">Tentang Saya ↗</a>
+    </div>
+
+    <div class="social-mini">
+        MY SOSIAL MEDIA
+        <a href="#contact" aria-label="Instagram">◎</a>
+        <a href="#contact" aria-label="TikTok">♪</a>
+    </div>
+</div>
+
+<div class="id-stage">
+
+    <div class="id-card">
+
+        <!-- TALI MENEMPEL PADA ID CARD -->
+        <div class="lanyard"></div>
+        <div class="lanyard-joint"></div>
+
+        <div class="id-top">ID CARD</div>
+        <div class="id-role">MY IDENTITAS</div>
+
+        <div class="id-photo">
+            <img src="IMG_7253.jpg" alt="Foto Rizky" onerror="this.style.display='none'">
+        </div>
+
+        <div class="id-name">MUH RIZKY DARWIS</div>
+        <div class="id-detail">TEKNIK • INFORMATIKA</div>
+
+        <div class="id-bottom">
+            <span>TEKNIK</span>
+            <strong>UNIVERSITAS SULAWESI BARAT</strong>
+            <span>2026</span>
+        </div>
+    </div>
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<h2 class="section-title reveal">Tentang <span>Saya</span></h2>
+
+<div class="about-grid reveal">
+
+    <div class="about-photo">
+        <img src="IMG_7253.jpg" alt="Foto Profil" onerror="this.style.display='none'">
+    </div>
+
+    <div class="about-text">
+
+        <div class="eyebrow">who i am?</div>
+
+        <h3>Hi, I'm <span>Muh Rizky Darwis</span></h3>
+
+        <p>
+            Saya adalah mahasiswa unsulbar yang tertarik pada teknologi,
+            desain, dan pengembangan website. Saya terus
+            mengembangkan kemampuan dalam membangun tampilan
+            digital yang menarik, responsif, dan mudah digunakan.
+        </p>
+
+        <p>
+            Bagi saya, setiap proyek adalah kesempatan untuk
+            belajar, berkreasi, dan menghasilkan sesuatu
+            yang lebih baik.
+        </p>
+
+        <div class="info-grid">
+            <div class="info"><small>NAMA</small><b>Muh Rizky Darwis</b></div>
+            <div class="info"><small>STATUS</small><b>Mahasiswa</b></div>
+            <div class="info"><small>JURUSAN</small><b>INFORMATIKA</b></div>
+            <div class="info"><small>MOTTO</small><b>Selalu dan berani mencoba</b></div>
+        </div>
+
+    </div>
+</div>
+
+<div class="cards-2 reveal">
+
+    <div class="panel">
+        <h3>▣ Pendidikan</h3>
+
+        <div class="timeline-item">
+            <div class="timeline-icon">🎓</div>
+            <div>
+                <b>Universitas Sulawesi Barat</b>
+                <small>Mahasiswa • Saat ini</small>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-icon">✦</div>
+            <div>
+                <b>Pendidikan Sebelumnya</b>
+                <small>SMKN LABUANG</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>◈ Jurusan</h3>
+
+        <div class="timeline-item">
+            <div class="timeline-icon">⌘</div>
+            <div>
+                <b>fakultas/prodi</b>
+                <small>Teknik informatika</small>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-icon">✧</div>
+            <div>
+                <b>Jurusan pendidikan sebelumnya</b>
+                <small>Teknik komputer jaringan dan telekomunikasi</small>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="stats reveal">
+
+    <div class="panel stat">
+        <strong>Gado-gado</strong>
+        <span>Favorite eat</span>
+    </div>
+
+    <div class="panel stat">
+        <strong>CAT</strong>
+        <span>Favorite animal</span>
+    </div>
+
+    <div class="panel stat">
+        <strong>Mactha</strong>
+        <span>Favorite drink</span>
+    </div>
+
+</div>
+
+</section>
+
+<!-- MUSIC PLAYER -->
+
+<section class="music-section" id="music">
+
+    <div class="music-heading reveal">
+        <div class="eyebrow">MY FAVORITE SONG</div>
+        <h2>Music <span>Playlist</span></h2>
+        <p>Termasuk lagu favorite saya.</p>
+    </div>
+
+    <div class="music-layout reveal">
+
+        <div class="music-player">
+
+            <div class="album-cover" id="albumCover">
+                <span>Blue</span>
+            </div>
+
+            <div class="music-info">
+
+                <div class="music-label">NOW PLAYING</div>
+
+                <h3>Blue</h3>
+                <div class="artist">Yung Kai</div>
+
+                <div class="music-controls">
+
+                    <button class="play-button" id="playButton" aria-label="Play music">▶</button>
+
+                    <div class="music-progress">
+
+                        <div class="progress-track" id="progressTrack">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+
+                        <div class="music-time">
+                            <span id="currentTime">0:00</span>
+                            <span id="duration">0:00</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <p class="music-hint" id="musicHint">
+                    ♪ Musik akan diputar otomatis
+                </p>
+
+                <audio id="favoriteSong" preload="auto" autoplay loop playsinline>
+                    <source src="yung kai - blue (Lyrics).mp3" type="audio/mpeg">
+                </audio>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- NATURE GALLERY -->
+
+<section class="nature-section" id="nature">
+
+    <div class="nature-heading reveal">
+        <div class="eyebrow">MY COLLECTION FOTO SCENERY</div>
+        <h2>My <span>Gallery</span></h2>
+        <p>Beberapa momend indah yang saya dapatkan.</p>
+    </div>
+
+    <div class="gallery-perspective reveal">
+
+        <div class="nature-gallery">
+
+            <div class="nature-card">
+                <img src="alam1.jpg" alt="Foto alam 1">
+                <span class="photo-caption">Beautiful Nature</span>
+            </div>
+
+            <div class="nature-card">
+                <img src="alam2.jpg" alt="Foto alam 2">
+                <span class="photo-caption">Peaceful View</span>
+            </div>
+
+            <div class="nature-card">
+                <img src="alam3.jpg" alt="Foto alam 3">
+                <span class="photo-caption">Into The Green</span>
+            </div>
+
+            <div class="nature-card">
+                <img src="alam4.jpg" alt="Foto alam 4">
+                <span class="photo-caption">Natural Beauty</span>
+            </div>
+
+            <div class="nature-card">
+                <img src="alam5.jpg" alt="Foto alam 5">
+                <span class="photo-caption">A Quiet Place</span>
+            </div>
+
+            <div class="nature-card">
+                <img src="alam6.jpg" alt="Foto alam 6">
+                <span class="photo-caption">Wonderful World</span>
+            </div>
+
+        </div>
+
+        <div class="gallery-note">
+            ✦ GESER KESAMPING UNTUK MELIHAT GAMBAR YANG LAIN ✦
+        </div>
+
+    </div>
+</section>
+
+<!-- SOCIAL MEDIA -->
+
+<section id="contact">
+
+<h2 class="section-title reveal">Social <span>Media</span></h2>
+
+<div class="contact-grid reveal">
+
+    <div class="panel">
+
+        <div class="eyebrow">TEMUKAN SAYA</div>
+        <h3>JANGAN LUPA FOLLOW</h3>
+
+        <a class="social-card" href="https://instagram.com/" target="_blank" rel="noopener noreferrer">
+            <i>◎</i>
+            <div>
+                <b>Instagram</b>
+                <small>Connect on Instagram ↗</small>
+            </div>
+        </a>
+
+        <a class="social-card" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">
+            <i>♪</i>
+            <div>
+                <b>TikTok</b>
+                <small>Find me on TikTok ↗</small>
+            </div>
+        </a>
+
+    </div>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+    By <span>Muh Rizky Darwis</span>
+</footer>
+
+<script>
+
+// =================================
+// FUTURISTIC LOADING ANIMATION
+// =================================
+
+let progress = 0;
+
+const loadNum = document.getElementById("loadNum");
+const loadBar = document.getElementById("loadBar");
+const loader = document.getElementById("loader");
+const loadStatus = document.getElementById("loadStatus");
+const loadDescription = document.getElementById("loadDescription");
+
+const loadingMessages = [
+    {percent:0,status:"INITIALIZING",description:"Preparing your experience..."},
+    {percent:25,status:"LOADING ASSETS",description:"Creating something beautiful..."},
+    {percent:50,status:"PROCESSING",description:"Almost there, stay tuned..."},
+    {percent:75,status:"FINALIZING",description:"Getting everything ready..."},
+    {percent:100,status:"COMPLETED",description:"Welcome to my portfolio!"}
+];
+
+const loaderTimer = setInterval(() => {
+
+    progress += Math.floor(Math.random()*3)+1;
+
+    if(progress>=100){
+        progress=100;
+        clearInterval(loaderTimer);
+    }
+
+    loadNum.textContent=progress;
+    loadBar.style.width=progress+"%";
+
+    let currentMessage=loadingMessages[0];
+
+    for(let i=0;i<loadingMessages.length;i++){
+        if(progress>=loadingMessages[i].percent){
+            currentMessage=loadingMessages[i];
+        }
+    }
+
+    if(loadStatus.textContent!==currentMessage.status){
+        loadStatus.textContent=currentMessage.status;
+        loadDescription.textContent=currentMessage.description;
+    }
+
+    if(progress>=100){
+        loadStatus.textContent="COMPLETED";
+        loadDescription.textContent="Welcome to my portfolio!";
+
+        setTimeout(()=>{
+            loader.classList.add("hide");
+        },900);
+    }
+
+},45);
+
+
+// =================================
+// ANIMASI BINTANG
+// =================================
+
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+
+let stars=[];
+
+function resizeStars(){
+
+    canvas.width=innerWidth*devicePixelRatio;
+    canvas.height=innerHeight*devicePixelRatio;
+
+    ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+
+    stars=Array.from({length:130},()=>({
+        x:Math.random()*innerWidth,
+        y:Math.random()*innerHeight,
+        r:Math.random()*1.3+.3,
+        s:Math.random()*.16+.035,
+        a:Math.random()*.5+.2,
+        phase:Math.random()*Math.PI*2
+    }));
+}
+
+function drawStars(){
+
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+
+    const time=performance.now()*.001;
+
+    stars.forEach(p=>{
+
+        p.y+=p.s;
+
+        if(p.y>innerHeight){
+            p.y=0;
+            p.x=Math.random()*innerWidth;
+        }
+
+        const twinkle=.7+Math.sin(time+p.phase)*.25;
+
+        ctx.globalAlpha=p.a*twinkle;
+        ctx.fillStyle="#b8d8ff";
+
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fill();
+    });
+
+    ctx.globalAlpha=1;
+
+    requestAnimationFrame(drawStars);
+}
+
+addEventListener("resize",resizeStars);
+
+resizeStars();
+drawStars();
+
+
+// =================================
+// NAVIGATION AKTIF
+// =================================
+
+const navLinks=document.querySelectorAll("nav a");
+const sections=document.querySelectorAll("main section[id]");
+
+const navObserver=new IntersectionObserver(entries=>{
+
+    entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+
+            navLinks.forEach(link=>{
+
+                link.classList.toggle(
+                    "active",
+                    link.getAttribute("href")==="#"+entry.target.id
+                );
+
+            });
+        }
+
+    });
+
+},{rootMargin:"-35% 0px -55% 0px"});
+
+sections.forEach(section=>navObserver.observe(section));
+
+
+// =================================
+// SCROLL REVEAL
+// =================================
+
+const revealObserver=new IntersectionObserver(entries=>{
+
+    entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+
+            entry.target.classList.add("visible");
+
+            revealObserver.unobserve(entry.target);
+        }
+
+    });
+
+},{threshold:.08});
+
+document.querySelectorAll(".reveal").forEach(el=>{
+    revealObserver.observe(el);
+});
+
+
+// =================================
+// ID CARD - PHYSICS PENDULUM
+// =================================
+
+const idCard=document.querySelector(".id-card");
+
+if(idCard){
+
+    let angle=.30;
+    let angularVelocity=.75;
+
+    const gravity=8.5;
+    const damping=.992;
+
+    let tiltX=0,tiltY=0;
+    let targetTiltX=0,targetTiltY=0;
+
+    let pointerActive=false;
+    let pointerForce=0;
+    let pointerVelocity=0;
+
+    let lastFrame=performance.now();
+
+    function clamp(value,min,max){
+        return Math.max(min,Math.min(max,value));
+    }
+
+    function lerp(current,target,speed){
+        return current+(target-current)*speed;
+    }
+
+    function animateCard(now){
+
+        const dt=Math.min((now-lastFrame)/1000,.033);
+        lastFrame=now;
+
+        const gravityForce=-gravity*Math.sin(angle);
+        const airResistance=-1.05*angularVelocity;
+        const naturalDrift=Math.sin(now*.00075)*.32;
+
+        const interactionForce=pointerActive?pointerForce*5:0;
+
+        const acceleration=
+            gravityForce+
+            airResistance+
+            naturalDrift+
+            interactionForce;
+
+        angularVelocity+=acceleration*dt;
+        angularVelocity*=Math.pow(damping,dt*60);
+
+        angle+=angularVelocity*dt;
+        angle=clamp(angle,-.72,.72);
+
+        const swingTiltX=Math.sin(now*.0011)*2.5;
+        const swingTiltY=angularVelocity*3.5;
+
+        targetTiltX=swingTiltX;
+        targetTiltY=swingTiltY;
+
+        if(pointerActive){
+            targetTiltX+=-pointerForce*13;
+            targetTiltY+=pointerVelocity*7;
+        }
+
+        tiltX=lerp(tiltX,targetTiltX,.055);
+        tiltY=lerp(tiltY,targetTiltY,.055);
+
+        const floatingY=Math.sin(now*.0015)*2.5;
+        const sideMovement=Math.sin(angle)*7;
+        const depthMovement=Math.cos(now*.0012)*3;
+
+        /*
+          Tali ikut bergerak bersama kartu karena sekarang
+          tali berada di dalam elemen .id-card.
+          Tidak ada lagi transform tali terpisah.
+        */
+
+        idCard.style.transform=`
+            translate3d(${sideMovement}px,${floatingY}px,${depthMovement}px)
+            rotateZ(${angle*57.2958}deg)
+            rotateX(${tiltX}deg)
+            rotateY(${tiltY}deg)
+        `;
+
+        requestAnimationFrame(animateCard);
+    }
+
+    idCard.addEventListener("mouseenter",()=>{
+        pointerActive=true;
+    });
+
+    idCard.addEventListener("mousemove",event=>{
+
+        const rect=idCard.getBoundingClientRect();
+
+        const centerX=rect.left+rect.width/2;
+        const normalizedX=(event.clientX-centerX)/(rect.width/2);
+
+        pointerForce=clamp(normalizedX,-1,1);
+        pointerVelocity=(event.movementX||0)*.01;
+    });
+
+    idCard.addEventListener("mouseleave",()=>{
+
+        pointerActive=false;
+
+        angularVelocity+=pointerForce*.9;
+
+        pointerForce=0;
+        pointerVelocity=0;
+    });
+
+    idCard.addEventListener("touchstart",event=>{
+
+        pointerActive=true;
+
+        const touch=event.touches[0];
+        const rect=idCard.getBoundingClientRect();
+
+        pointerForce=clamp(
+            (touch.clientX-(rect.left+rect.width/2))/(rect.width/2),
+            -1,
+            1
+        );
+
+    },{passive:true});
+
+    idCard.addEventListener("touchmove",event=>{
+
+        const touch=event.touches[0];
+        const rect=idCard.getBoundingClientRect();
+
+        pointerForce=clamp(
+            (touch.clientX-(rect.left+rect.width/2))/(rect.width/2),
+            -1,
+            1
+        );
+
+    },{passive:true});
+
+    idCard.addEventListener("touchend",()=>{
+
+        pointerActive=false;
+        angularVelocity+=pointerForce*.7;
+        pointerForce=0;
+    });
+
+    angularVelocity=.9;
+
+    requestAnimationFrame(animateCard);
+}
+
+
+// =================================
+// MUSIC PLAYER - AUTOPLAY + LOOP
+// =================================
+
+const favoriteSong=document.getElementById("favoriteSong");
+const playButton=document.getElementById("playButton");
+const progressFill=document.getElementById("progressFill");
+const progressTrack=document.getElementById("progressTrack");
+const currentTimeText=document.getElementById("currentTime");
+const durationText=document.getElementById("duration");
+const albumCover=document.getElementById("albumCover");
+const musicHint=document.getElementById("musicHint");
+
+favoriteSong.volume=1;
+favoriteSong.loop=true;
+favoriteSong.autoplay=true;
+
+function formatTime(seconds){
+
+    if(!Number.isFinite(seconds))return "0:00";
+
+    const minutes=Math.floor(seconds/60);
+    const remainingSeconds=Math.floor(seconds%60);
+
+    return minutes+":"+String(remainingSeconds).padStart(2,"0");
+}
+
+function updateMusicUI(){
+
+    if(favoriteSong.paused){
+        playButton.textContent="▶";
+        playButton.setAttribute("aria-label","Play music");
+        albumCover.classList.remove("playing");
+    }else{
+        playButton.textContent="Ⅱ";
+        playButton.setAttribute("aria-label","Pause music");
+        albumCover.classList.add("playing");
+    }
+}
+
+async function startAutoMusic(){
+
+    try{
+
+        await favoriteSong.play();
+
+        updateMusicUI();
+
+        musicHint.textContent="♪ Now playing - Yung Kai";
+
+    }catch(error){
+
+        musicHint.textContent="♪ Sentuh halaman untuk memulai musik";
+
+        console.log("Autoplay diblokir browser:",error);
+    }
+}
+
+if(document.readyState==="loading"){
+    document.addEventListener("DOMContentLoaded",startAutoMusic,{once:true});
+}else{
+    startAutoMusic();
+}
+
+window.addEventListener("load",startAutoMusic,{once:true});
+
+async function unlockMusic(){
+
+    if(favoriteSong.paused){
+
+        try{
+
+            await favoriteSong.play();
+
+            updateMusicUI();
+
+            musicHint.textContent="♪ Now playing - Yung Kai";
+
+        }catch(error){
+
+            console.log("Musik belum dapat diputar:",error);
+        }
+    }
+
+    document.removeEventListener("click",unlockMusic);
+    document.removeEventListener("touchstart",unlockMusic);
+    document.removeEventListener("keydown",unlockMusic);
+}
+
+document.addEventListener("click",unlockMusic);
+document.addEventListener("touchstart",unlockMusic);
+document.addEventListener("keydown",unlockMusic);
+
+playButton.addEventListener("click",async()=>{
+
+    if(favoriteSong.paused){
+
+        try{
+            await favoriteSong.play();
+            musicHint.textContent="♪ Now playing - Yung Kai";
+        }catch(error){
+            console.error("Musik gagal diputar:",error);
+        }
+
+    }else{
+
+        favoriteSong.pause();
+        musicHint.textContent="Musik dijeda";
+    }
+
+    updateMusicUI();
+});
+
+favoriteSong.addEventListener("loadedmetadata",()=>{
+    durationText.textContent=formatTime(favoriteSong.duration);
+});
+
+favoriteSong.addEventListener("timeupdate",()=>{
+
+    const percentage=favoriteSong.duration
+        ?(favoriteSong.currentTime/favoriteSong.duration)*100
+        :0;
+
+    progressFill.style.width=percentage+"%";
+
+    currentTimeText.textContent=formatTime(favoriteSong.currentTime);
+});
+
+favoriteSong.addEventListener("play",updateMusicUI);
+favoriteSong.addEventListener("pause",updateMusicUI);
+
+favoriteSong.addEventListener("ended",()=>{
+    favoriteSong.currentTime=0;
+    favoriteSong.play().catch(()=>{});
+});
+
+progressTrack.addEventListener("click",event=>{
+
+    if(!favoriteSong.duration)return;
+
+    const rect=progressTrack.getBoundingClientRect();
+
+    const position=Math.max(0,Math.min(
+        1,
+        (event.clientX-rect.left)/rect.width
+    ));
+
+    favoriteSong.currentTime=position*favoriteSong.duration;
+
+});
+
+
+// =================================
+// INTERAKSI GALERI FOTO 3D
+// =================================
+
+const natureCards=document.querySelectorAll(".nature-card");
+
+natureCards.forEach(card=>{
+
+    card.addEventListener("mousemove",event=>{
+
+        const rect=card.getBoundingClientRect();
+
+        const x=(event.clientX-rect.left)/rect.width;
+        const y=(event.clientY-rect.top)/rect.height;
+
+        const rotateY=(x-.5)*18;
+        const rotateX=(.5-y)*14;
+
+        card.style.transform=`
+            perspective(800px)
+            rotateX(${rotateX}deg)
+            rotateY(${rotateY}deg)
+            translateY(-10px)
+            translateZ(35px)
+            scale(1.06)
+        `;
+    });
+
+    card.addEventListener("mouseleave",()=>{
+
+        const index=[...natureCards].indexOf(card);
+
+        card.style.transform=index%2===0
+            ?"rotateY(-12deg)"
+            :"rotateY(12deg) translateZ(-12px)";
+    });
+
+});
+
+</script>
+
+</body>
+</html>
