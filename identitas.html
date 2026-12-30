@@ -1044,6 +1044,284 @@ footer span{color:#438fff}
         transition-duration:.01ms!important;
     }
 }
+
+/* =========================================
+   RESPONSIVE MOBILE FIX — TANPA SCROLL KIRI/KANAN
+   ========================================= */
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+body {
+    min-width: 0;
+}
+
+#stars {
+    max-width: 100%;
+}
+
+main {
+    width: min(1120px, calc(100% - 40px));
+    max-width: 100%;
+    min-width: 0;
+}
+
+main,
+section,
+.hero,
+.about-grid,
+.about-text,
+.music-layout,
+.music-player,
+.music-info,
+.panel {
+    min-width: 0;
+}
+
+img,
+canvas,
+video,
+iframe {
+    max-width: 100%;
+}
+
+@media (max-width: 760px) {
+    nav {
+        width: calc(100% - 20px);
+        max-width: 480px;
+        left: 50%;
+        gap: 2px;
+        padding: 5px;
+        justify-content: space-between;
+    }
+
+    nav a {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 9px 3px;
+        text-align: center;
+        white-space: nowrap;
+        font-size: clamp(7px, 2.1vw, 9px);
+    }
+
+    main {
+        width: calc(100% - 32px);
+    }
+
+    .hero {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        padding-top: 115px;
+    }
+
+    .hero > div:first-child {
+        min-width: 0;
+    }
+
+    .hero h1 {
+        font-size: clamp(36px, 10vw, 52px);
+        letter-spacing: -2px;
+        overflow-wrap: anywhere;
+    }
+
+    .hero-copy {
+        max-width: 100%;
+        overflow-wrap: break-word;
+    }
+
+    .id-stage {
+        width: 100%;
+        height: 390px;
+        overflow: hidden;
+    }
+
+    .id-card {
+        width: 210px;
+        height: 320px;
+    }
+
+    .id-photo {
+        height: 165px;
+    }
+
+    .id-bottom {
+        gap: 3px;
+        font-size: 7px;
+    }
+
+    .id-bottom strong {
+        min-width: 0;
+        font-size: 6px;
+        text-align: center;
+    }
+
+    .about-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    .about-photo {
+        width: 100%;
+        height: min(330px, 85vw);
+    }
+
+    .about-text h3 {
+        font-size: clamp(23px, 7vw, 30px);
+        overflow-wrap: anywhere;
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .info {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .cards-2 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .stat {
+        min-width: 0;
+        padding: 12px 5px;
+        overflow-wrap: anywhere;
+    }
+
+    .stat strong {
+        font-size: clamp(13px, 3.5vw, 22px);
+    }
+
+    .stat span {
+        font-size: 7px;
+    }
+
+    .music-player {
+        grid-template-columns: 88px minmax(0, 1fr);
+        gap: 12px;
+        width: 100%;
+        padding: 13px;
+    }
+
+    .album-cover {
+        width: 88px;
+    }
+
+    .music-info h3 {
+        font-size: clamp(18px, 5vw, 22px);
+        overflow-wrap: anywhere;
+    }
+
+    .music-controls {
+        gap: 9px;
+    }
+
+    .nature-gallery {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+    }
+
+    .nature-card {
+        flex: 0 0 220px;
+    }
+
+    .section-title {
+        font-size: clamp(30px, 8vw, 42px);
+        letter-spacing: -1px;
+    }
+
+    .music-heading h2,
+    .nature-heading h2 {
+        font-size: clamp(29px, 8vw, 38px);
+    }
+
+    .social-card {
+        min-width: 0;
+    }
+
+    footer {
+        padding: 25px 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    main {
+        width: calc(100% - 26px);
+    }
+
+    nav {
+        width: calc(100% - 14px);
+        gap: 1px;
+        padding: 4px;
+    }
+
+    nav a {
+        padding: 8px 1px;
+        font-size: 7px;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .actions {
+        gap: 7px;
+    }
+
+    .btn {
+        padding: 11px 10px;
+        font-size: 9px;
+    }
+
+    .music-player {
+        grid-template-columns: 72px minmax(0, 1fr);
+        gap: 10px;
+        padding: 11px;
+    }
+
+    .album-cover {
+        width: 72px;
+    }
+
+    .music-info h3 {
+        font-size: 17px;
+    }
+
+    .music-label {
+        letter-spacing: 2px;
+        font-size: 7px;
+    }
+
+    .music-controls {
+        margin-top: 15px;
+    }
+
+    .play-button {
+        width: 37px;
+        height: 37px;
+    }
+
+    .info-grid {
+        gap: 7px;
+    }
+
+    .info {
+        padding: 11px 9px;
+    }
+}
+
 </style>
 </head>
 
@@ -1940,6 +2218,5 @@ natureCards.forEach(card=>{
 });
 
 </script>
-
 </body>
 </html>
